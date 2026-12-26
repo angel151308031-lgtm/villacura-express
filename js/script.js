@@ -36,9 +36,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
             console.log('Solicitud de reparto:', datos);
 
-            // Envía el formulario a Formspree.
-            // Reemplaza 'TU_ID_FORM' por el ID de tu formulario en https://formspree.io
+            // Envía el formulario a Formspree si ya se configuró un ID real.
+            // Mientras siga 'TU_ID_FORM', abre WhatsApp con los datos del envío.
             const formAction = form.action || 'https://formspree.io/f/TU_ID_FORM';
+
+            if (formAction.includes('TU_ID_FORM')) {
+                const texto = [
+                    'Hola, quiero solicitar un reparto con Villacura Express:',
+                    `Nombre: ${nombre}`,
+                    `Correo: ${email}`,
+                    `Teléfono: ${telefono}`,
+                    `Detalles: ${mensaje}`
+                ].join('\n');
+                const whatsappUrl = `https://wa.me/56956918262?text=${encodeURIComponent(texto)}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                form.reset();
+                return;
+            }
 
             try {
                 const response = await fetch(formAction, {
